@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "396918382494",
+    "firebase_url": "https://my-inventory-2-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "my-inventory-2",
+    "storage_bucket": "my-inventory-2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:396918382494:android:f91618c405c5bf6d22008f",
+        "android_client_info": {
+          "package_name": "com.example.my_inventory_2"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAdY-tdLuSirb360_czh5M9SY-J7I_6tDI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
