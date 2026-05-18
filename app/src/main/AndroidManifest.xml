@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.example.my_inventory_2">
-    <!-- Permission to access internet -->
+
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
 
     <application
         android:allowBackup="true"
@@ -12,25 +15,41 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MyInventory2">
 
-        <!-- Make SplashActivity the launcher -->
-        <activity
-            android:name=".SplashActivity"
-            android:exported="true">   <!-- exported must be true for launcher activity -->
+        <activity android:name=".SplashActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <!-- Other activities -->
-        <activity android:name=".LoginActivity" android:exported="true" />
+        <activity android:name=".LoginActivity"        android:exported="true" />
         <activity android:name=".SignupActivity" />
         <activity android:name=".MainActivity" />
-        <activity android:name=".ViewProductsActivity" />
-        <activity android:name=".EditProductActivity" />
         <activity android:name=".DashboardActivity" />
         <activity android:name=".AddProductActivity" />
+        <activity android:name=".EditProductActivity" />
+        <activity android:name=".ViewProductsActivity" />
+
+        <!-- Phase 1 new modules -->
+        <activity android:name=".CategoryActivity" />
+        <activity android:name=".SupplierActivity" />
+        <activity android:name=".StockLogActivity" />
+        <activity android:name=".ActivityLogActivity" />
+        <activity android:name=".SalesHistoryActivity" />
+        <activity android:name=".UserManagementActivity" />
+        <activity android:name=".PurchaseActivity" />
+        <activity android:name=".CompanySettingsActivity" />
+
+        <!-- FileProvider for CSV export -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
     </application>
-
-
 </manifest>

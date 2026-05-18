@@ -1,3 +1,12 @@
 <resources>
-    <string name="app_name">My-Inventory-2</string>
+    <string name="app_name">Stockify</string>
+    <string name="low_stock_alert">Low Stock Alert</string>
+    <string name="in_stock">In Stock</string>
+    <string name="low_stock">Low Stock</string>
+    <string name="no_products">No products yet.\nTap + to add your first item.</string>
+    <string name="no_low_stock">All items are well stocked!</string>
+    <string name="search_hint">Search products…</string>
+    <string name="export_csv">Export CSV</string>
+    <string name="pick_image">Tap to add photo</string>
+    <string name="change_image">Change photo</string>
 </resources>

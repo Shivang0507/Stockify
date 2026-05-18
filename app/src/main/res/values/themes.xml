@@ -1,9 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+    <!-- LIGHT theme — white surfaces, dark text, blue accents -->
     <style name="Base.Theme.MyInventory2" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/lt_primary</item>
+        <item name="colorOnPrimary">@color/lt_on_primary</item>
+        <item name="colorPrimaryContainer">@color/lt_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/lt_on_primary_container</item>
+        <item name="colorSecondary">@color/lt_secondary</item>
+        <item name="colorOnSecondary">@color/lt_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/lt_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/lt_on_secondary_container</item>
+        <item name="android:colorBackground">@color/lt_background</item>
+        <item name="colorOnBackground">@color/lt_on_background</item>
+        <item name="colorSurface">@color/lt_surface</item>
+        <item name="colorOnSurface">@color/lt_on_surface</item>
+        <item name="colorSurfaceVariant">@color/lt_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/lt_on_surface_variant</item>
+        <item name="colorError">@color/lt_error</item>
+        <item name="colorOnError">@color/lt_on_error</item>
+        <item name="colorErrorContainer">@color/lt_error_container</item>
+        <item name="colorOnErrorContainer">@color/lt_on_error_container</item>
+        <item name="colorOutline">@color/lt_outline</item>
+        <item name="colorOutlineVariant">@color/lt_outline_variant</item>
+        <!-- Light gradient for page backgrounds -->
+        <item name="backgroundGradient">@drawable/bg_gradient_light</item>
     </style>
-
     <style name="Theme.MyInventory2" parent="Base.Theme.MyInventory2" />
 </resources>

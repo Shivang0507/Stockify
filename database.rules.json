@@ -1,0 +1,69 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    },
+    
+    "public_company_codes": {
+      // Allows public lookup of invite codes during onboarding
+      ".read": "true",
+      "$code": {
+        ".write": "auth != null"
+      }
+    },
+    
+    "companies": {
+      "$companyId": {
+        // Any mapped member of the company can read the company data
+        ".read": "auth != null && root.child('users').child(auth.uid).child('companyId').val() === $companyId",
+        
+        "info": {
+          ".write": "auth != null && (!data.exists() || root.child('companies').child($companyId).child('members').child(auth.uid).child('role').val() === 'admin')"
+        },
+        "settings": {
+          ".write": "auth != null && (!data.exists() || root.child('companies').child($companyId).child('members').child(auth.uid).child('role').val() === 'admin')"
+        },
+        
+        "members": {
+          "$uid": {
+            // Allows safe initial creation, joining a company, or Admin updates
+            ".write": "auth != null && (!data.exists() || auth.uid === $uid || root.child('companies').child($companyId).child('members').child(auth.uid).child('role').val() === 'admin')"
+          }
+        },
+        
+        "products": {
+          ".indexOn": ["barcodeLowercase", "productNameLowercase", "categoryId"],
+          // Admin and Staff can write products. Viewer cannot.
+          ".write": "auth != null && (root.child('companies').child($companyId).child('members').child(auth.uid).child('role').val() === 'admin' || root.child('companies').child($companyId).child('members').child(auth.uid).child('role').val() === 'staff')"
+        },
+        "categories": {
+          ".write": "auth != null && (root.child('companies').child($companyId).child('members').child(auth.uid).child('role').val() === 'admin' || root.child('companies').child($companyId).child('members').child(auth.uid).child('role').val() === 'staff')"
+        },
+        "suppliers": {
+          ".write": "auth != null && (root.child('companies').child($companyId).child('members').child(auth.uid).child('role').val() === 'admin' || root.child('companies').child($companyId).child('members').child(auth.uid).child('role').val() === 'staff')"
+        },
+        "sales": {
+          ".indexOn": ["createdAt"],
+          // Staff and Admin can record sales
+          ".write": "auth != null && (root.child('companies').child($companyId).child('members').child(auth.uid).child('role').val() === 'admin' || root.child('companies').child($companyId).child('members').child(auth.uid).child('role').val() === 'staff')"
+        },
+        "purchases": {
+          ".indexOn": ["timestamp"],
+          // Staff and Admin can record purchases
+          ".write": "auth != null && (root.child('companies').child($companyId).child('members').child(auth.uid).child('role').val() === 'admin' || root.child('companies').child($companyId).child('members').child(auth.uid).child('role').val() === 'staff')"
+        },
+        "stock_logs": {
+          ".indexOn": ["timestamp"],
+          ".write": "auth != null && (root.child('companies').child($companyId).child('members').child(auth.uid).child('role').val() === 'admin' || root.child('companies').child($companyId).child('members').child(auth.uid).child('role').val() === 'staff')"
+        },
+        "activity_logs": {
+          ".indexOn": ["timestamp"],
+          ".write": "auth != null && (root.child('companies').child($companyId).child('members').child(auth.uid).child('role').val() === 'admin' || root.child('companies').child($companyId).child('members').child(auth.uid).child('role').val() === 'staff')"
+        }
+      }
+    }
+  }
+}

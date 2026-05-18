@@ -1,5 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- ── Brand Palette ── -->
+    <color name="palette_blue">#2F2FE4</color>
+    <color name="palette_dark_blue">#162E93</color>
+    <color name="palette_navy">#1A1953</color>
+    <color name="palette_black">#080616</color>
+
+    <!-- ── DARK theme tokens (used in values-night/themes.xml) ── -->
+    <color name="md_primary">#2F2FE4</color>
+    <color name="md_on_primary">#FFFFFF</color>
+    <color name="md_primary_container">#162E93</color>
+    <color name="md_on_primary_container">#D6DFFF</color>
+    <color name="md_secondary">#8898EE</color>
+    <color name="md_on_secondary">#080616</color>
+    <color name="md_secondary_container">#1A1953</color>
+    <color name="md_on_secondary_container">#C0CAFF</color>
+    <color name="md_background">#080616</color>
+    <color name="md_on_background">#E4E4FF</color>
+    <color name="md_surface">#1A1953</color>
+    <color name="md_on_surface">#E4E4FF</color>
+    <color name="md_surface_variant">#162E93</color>
+    <color name="md_on_surface_variant">#AAB4FF</color>
+    <color name="md_outline">#4040CC</color>
+    <color name="md_outline_variant">#2A2A70</color>
+    <color name="md_error">#FF6B6B</color>
+    <color name="md_on_error">#FFFFFF</color>
+    <color name="md_error_container">#5C0000</color>
+    <color name="md_on_error_container">#FFCCCC</color>
+
+    <!-- ── LIGHT theme tokens (used in values/themes.xml) ── -->
+    <color name="lt_primary">#2F2FE4</color>
+    <color name="lt_on_primary">#FFFFFF</color>
+    <color name="lt_primary_container">#E8EAFF</color>
+    <color name="lt_on_primary_container">#00006B</color>
+    <color name="lt_secondary">#162E93</color>
+    <color name="lt_on_secondary">#FFFFFF</color>
+    <color name="lt_secondary_container">#DDE1FF</color>
+    <color name="lt_on_secondary_container">#00116B</color>
+    <color name="lt_background">#F0F2FF</color>
+    <color name="lt_on_background">#1A1A2E</color>
+    <color name="lt_surface">#FFFFFF</color>
+    <color name="lt_on_surface">#1A1A2E</color>
+    <color name="lt_surface_variant">#E8EAFF</color>
+    <color name="lt_on_surface_variant">#4A4A80</color>
+    <color name="lt_outline">#7070BB</color>
+    <color name="lt_outline_variant">#C8CAEE</color>
+    <color name="lt_error">#BA1A1A</color>
+    <color name="lt_on_error">#FFFFFF</color>
+    <color name="lt_error_container">#FFDAD6</color>
+    <color name="lt_on_error_container">#410002</color>
+
+    <!-- ── Status chip colors (shared) ── -->
+    <color name="color_low_stock">#BA1A1A</color>
+    <color name="color_in_stock">#2F2FE4</color>
+    <color name="color_low_stock_bg">#FFDAD6</color>
+    <color name="color_in_stock_bg">#E8EAFF</color>
+
+    <!-- ── Error container colors referenced directly in layouts ── -->
+    <color name="md_theme_light_errorContainer">#FFDAD6</color>
+    <color name="md_theme_light_onErrorContainer">#410002</color>
+
+    <!-- Legacy -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="red">#FF0000</color>

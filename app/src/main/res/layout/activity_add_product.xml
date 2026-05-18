@@ -1,107 +1,162 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:card_view="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp"
-    android:background="@color/white">
+    android:background="?attr/backgroundGradient">
 
-    <ScrollView
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fillViewport="true">
+        android:layout_height="?attr/actionBarSize"
+        android:background="@drawable/bg_header"
+        app:title="Add Product"
+        app:titleTextColor="#FFFFFF"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:navigationIconTint="#FFFFFF" />
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="center">
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="@dimen/_14sdp">
 
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="16dp"
-                card_view:cardCornerRadius="16dp"
-                card_view:cardElevation="10dp"
-                android:backgroundTint="@color/white">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="24dp"
-                    android:background="@color/white">
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Add Product"
-                        android:textColor="@color/black"
-                        android:textStyle="bold"
-                        android:textSize="50dp"
-                        android:gravity="center"/>
-                    <EditText
-                        android:id="@+id/nameEt"
-                        android:hint="Product Name"
-                        android:textColor="@color/black"
-                        android:textColorHint="@color/black"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content" />
-
-                    <EditText
-                        android:id="@+id/qtyEt"
-                        android:hint="Quantity"
-                        android:textColor="@color/black"
-                        android:textColorHint="@color/black"
-                        android:inputType="number"
-                        android:layout_marginTop="12dp"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content" />
-
-                    <EditText
-                        android:id="@+id/priceEt"
-                        android:hint="Price"
-                        android:textColor="@color/black"
-                        android:textColorHint="@color/black"
-                        android:inputType="numberDecimal"
-                        android:layout_marginTop="12dp"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content" />
-
-                    <EditText
-                        android:id="@+id/barEt"
-                        android:hint="Barcode"
-                        android:textColor="@color/black"
-                        android:textColorHint="@color/black"
-                        android:layout_marginTop="12dp"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content" />
-
-                    <Button
-                        android:id="@+id/scanBtn"
-                        android:text="Scan Barcode/QR"
-                        android:layout_marginTop="12dp"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:backgroundTint="@color/black"
-                        android:textStyle="bold"
-                        android:textColor="@color/white"/>
-
-                    <Button
-                        android:id="@+id/addBtn"
-                        android:text="Add Product"
-                        android:layout_marginTop="20dp"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:backgroundTint="@color/black"
-                        android:textStyle="bold"
-                        android:textColor="@color/white"/>
-
+            <!-- Image Picker -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/imageCard"
+                android:layout_width="match_parent" android:layout_height="@dimen/_150sdp"
+                android:layout_marginBottom="@dimen/_14sdp"
+                android:clickable="true" android:focusable="true"
+                app:cardCornerRadius="@dimen/_16sdp"
+                app:cardBackgroundColor="?attr/colorSurface" app:cardElevation="0dp"
+                app:strokeColor="@color/palette_blue" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:gravity="center" android:orientation="vertical">
+                    <ImageView android:id="@+id/productImageView"
+                        android:layout_width="match_parent" android:layout_height="match_parent"
+                        android:scaleType="centerCrop" android:visibility="gone" />
+                    <TextView android:id="@+id/imagePickerHint"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="📷  Tap to add photo"
+                        android:textSize="@dimen/_13ssp" android:textColor="@color/palette_blue" />
                 </LinearLayout>
-            </androidx.cardview.widget.CardView>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Name -->
+            <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:hint="Product Name"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_marginBottom="@dimen/_12sdp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/nameEt"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textSize="@dimen/_13ssp" android:textColor="?attr/colorOnSurface"
+                    android:inputType="textCapWords" android:imeOptions="actionNext" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Qty -->
+            <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:hint="Quantity"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_marginBottom="@dimen/_12sdp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/qtyEt"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textSize="@dimen/_13ssp" android:textColor="?attr/colorOnSurface"
+                    android:inputType="number" android:imeOptions="actionNext" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Price -->
+            <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:hint="Price"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                app:prefixText="$" android:layout_marginBottom="@dimen/_12sdp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/priceEt"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textSize="@dimen/_13ssp" android:textColor="?attr/colorOnSurface"
+                    android:inputType="numberDecimal" android:imeOptions="actionNext" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Barcode -->
+            <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:hint="Barcode"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_marginBottom="@dimen/_12sdp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/barEt"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textSize="@dimen/_13ssp" android:textColor="?attr/colorOnSurface"
+                    android:imeOptions="actionNext" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- SKU -->
+            <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:hint="SKU"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_marginBottom="@dimen/_12sdp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/skuEt"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textSize="@dimen/_13ssp" android:textColor="?attr/colorOnSurface"
+                    android:imeOptions="actionNext" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Cost Price -->
+            <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:hint="Cost Price"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                app:prefixText="$" android:layout_marginBottom="@dimen/_12sdp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/costPriceEt"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textSize="@dimen/_13ssp" android:textColor="?attr/colorOnSurface"
+                    android:inputType="numberDecimal" android:imeOptions="actionNext" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Expiry Date -->
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/expiryInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:hint="Expiry Date"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:visibility="gone"
+                android:layout_marginBottom="@dimen/_12sdp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/expiryEt"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textSize="@dimen/_13ssp" android:textColor="?attr/colorOnSurface"
+                    android:focusable="false"
+                    android:clickable="true"
+                    android:imeOptions="actionDone" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Category Spinner -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Category" android:textSize="@dimen/_12ssp"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:layout_marginBottom="@dimen/_4sdp" />
+            <Spinner android:id="@+id/categorySpinner"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:padding="@dimen/_10sdp"
+                android:layout_marginBottom="@dimen/_12sdp" />
+
+            <!-- Supplier Spinner -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Supplier" android:textSize="@dimen/_12ssp"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:layout_marginBottom="@dimen/_4sdp" />
+            <Spinner android:id="@+id/supplierSpinner"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:padding="@dimen/_10sdp"
+                android:layout_marginBottom="@dimen/_14sdp" />
+
+            <!-- Scan -->
+            <com.google.android.material.button.MaterialButton android:id="@+id/scanBtn"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="📷  Scan Barcode / QR" android:textSize="@dimen/_13ssp"
+                android:paddingVertical="@dimen/_10sdp" android:layout_marginBottom="@dimen/_10sdp"
+                style="@style/Widget.Material3.Button.OutlinedButton" />
+
+            <com.google.android.material.button.MaterialButton android:id="@+id/addBtn"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="ADD PRODUCT" android:textSize="@dimen/_14ssp"
+                android:letterSpacing="0.06" android:paddingVertical="@dimen/_13sdp"
+                style="@style/Widget.Material3.Button" />
 
         </LinearLayout>
     </ScrollView>
-
 </LinearLayout>

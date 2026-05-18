@@ -4,11 +4,48 @@
     android:layout_height="match_parent"
     android:gravity="center"
     android:orientation="vertical"
-    android:background="@color/white">
+    android:background="?attr/backgroundGradient">
 
-    <ImageView
-        android:layout_width="150dp"
-        android:layout_height="150dp"
-        android:src="@drawable/splash_screen" />
+    <!-- Logo circle -->
+    <FrameLayout
+        android:layout_width="@dimen/_110sdp"
+        android:layout_height="@dimen/_110sdp"
+        android:layout_marginBottom="@dimen/_28sdp">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_logo_circle" />
+
+        <ImageView
+            android:layout_width="@dimen/_64sdp"
+            android:layout_height="@dimen/_64sdp"
+            android:layout_gravity="center"
+            android:src="@drawable/splash_screen"
+            android:alpha="0.95" />
+    </FrameLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="STOCKIFY"
+        android:textColor="?attr/colorOnBackground"
+        android:textSize="@dimen/_26ssp"
+        android:textStyle="bold"
+        android:letterSpacing="0.12" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:text="Smart Stock Management"
+        android:textColor="@color/palette_blue"
+        android:textSize="@dimen/_12ssp" />
+
+    <ProgressBar
+        android:layout_width="@dimen/_32sdp"
+        android:layout_height="@dimen/_32sdp"
+        android:layout_marginTop="@dimen/_48sdp"
+        android:indeterminateTint="@color/palette_blue" />
 
 </LinearLayout>
